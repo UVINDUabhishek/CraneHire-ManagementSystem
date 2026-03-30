@@ -39,7 +39,7 @@ class FileStore implements Store
     }
 
     /**
-     * Retrieve an product from the cache by key.
+     * Retrieve an item from the cache by key.
      *
      * @param  string|array  $key
      * @return mixed
@@ -50,7 +50,7 @@ class FileStore implements Store
     }
 
     /**
-     * Store an product in the cache for a given number of minutes.
+     * Store an item in the cache for a given number of minutes.
      *
      * @param  string  $key
      * @param  mixed   $value
@@ -80,7 +80,7 @@ class FileStore implements Store
     }
 
     /**
-     * Increment the value of an product in the cache.
+     * Increment the value of an item in the cache.
      *
      * @param  string  $key
      * @param  mixed   $value
@@ -91,12 +91,12 @@ class FileStore implements Store
         $raw = $this->getPayload($key);
 
         return tap(((int) $raw['data']) + $value, function ($newValue) use ($key, $raw) {
-            $this->put($key, $newValue, $raw['time']);
+            $this->put($key, $newValue, $raw['time'] ?? 0);
         });
     }
 
     /**
-     * Decrement the value of an product in the cache.
+     * Decrement the value of an item in the cache.
      *
      * @param  string  $key
      * @param  mixed   $value
@@ -108,7 +108,7 @@ class FileStore implements Store
     }
 
     /**
-     * Store an product in the cache indefinitely.
+     * Store an item in the cache indefinitely.
      *
      * @param  string  $key
      * @param  mixed   $value
@@ -120,7 +120,7 @@ class FileStore implements Store
     }
 
     /**
-     * Remove an product from the cache.
+     * Remove an item from the cache.
      *
      * @param  string  $key
      * @return bool
@@ -155,7 +155,7 @@ class FileStore implements Store
     }
 
     /**
-     * Retrieve an product and expiry time from the cache by key.
+     * Retrieve an item and expiry time from the cache by key.
      *
      * @param  string  $key
      * @return array

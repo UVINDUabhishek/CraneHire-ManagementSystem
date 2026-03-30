@@ -5,7 +5,7 @@
 <!-- Begin page -->
 
 <!--Background Image-->
-{{--<div class="accountbg" style="background-image:url('assets/images/Global Minds Logo.png')"> </div>--}}
+{{--<div class="accountbg" style="background-image:url('assets/images/image.png')"> </div>--}}
 
 <!--Background Gradient-->
 <div class="accountbg" style="background: linear-gradient(to bottom, rgb(6, 75, 92) 0%, #4096ee 100%);"> </div>

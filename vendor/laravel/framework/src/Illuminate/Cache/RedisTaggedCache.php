@@ -18,7 +18,7 @@ class RedisTaggedCache extends TaggedCache
     const REFERENCE_KEY_STANDARD = 'standard_ref';
 
     /**
-     * Store an product in the cache.
+     * Store an item in the cache.
      *
      * @param  string  $key
      * @param  mixed   $value
@@ -33,7 +33,7 @@ class RedisTaggedCache extends TaggedCache
     }
 
     /**
-     * Increment the value of an product in the cache.
+     * Increment the value of an item in the cache.
      *
      * @param  string  $key
      * @param  mixed   $value
@@ -47,7 +47,7 @@ class RedisTaggedCache extends TaggedCache
     }
 
     /**
-     * Decrement the value of an product in the cache.
+     * Decrement the value of an item in the cache.
      *
      * @param  string  $key
      * @param  mixed   $value
@@ -61,7 +61,7 @@ class RedisTaggedCache extends TaggedCache
     }
 
     /**
-     * Store an product in the cache indefinitely.
+     * Store an item in the cache indefinitely.
      *
      * @param  string  $key
      * @param  mixed   $value
@@ -164,7 +164,7 @@ class RedisTaggedCache extends TaggedCache
     }
 
     /**
-     * Delete product keys that have been stored against a reference.
+     * Delete item keys that have been stored against a reference.
      *
      * @param  string  $referenceKey
      * @return void

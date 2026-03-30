@@ -16,22 +16,25 @@
 class Swift_DependencyContainer
 {
     /** Constant for literal value types */
-    const TYPE_VALUE = 0x0001;
+    const TYPE_VALUE = 0x00001;
 
     /** Constant for new instance types */
-    const TYPE_INSTANCE = 0x0010;
+    const TYPE_INSTANCE = 0x00010;
 
     /** Constant for shared instance types */
-    const TYPE_SHARED = 0x0100;
+    const TYPE_SHARED = 0x00100;
 
     /** Constant for aliases */
-    const TYPE_ALIAS = 0x1000;
+    const TYPE_ALIAS = 0x01000;
+
+    /** Constant for arrays */
+    const TYPE_ARRAY = 0x10000;
 
     /** Singleton instance */
     private static $instance = null;
 
     /** The data container */
-    private $store = array();
+    private $store = [];
 
     /** The current endpoint in the data container */
     private $endPoint;
@@ -70,7 +73,7 @@ class Swift_DependencyContainer
     }
 
     /**
-     * Test if an product is registered in this container with the given name.
+     * Test if an item is registered in this container with the given name.
      *
      * @see register()
      *
@@ -85,7 +88,7 @@ class Swift_DependencyContainer
     }
 
     /**
-     * Lookup the product with the given $itemName.
+     * Lookup the item with the given $itemName.
      *
      * @see register()
      *
@@ -112,6 +115,8 @@ class Swift_DependencyContainer
                 return $this->createNewInstance($itemName);
             case self::TYPE_SHARED:
                 return $this->createSharedInstance($itemName);
+            case self::TYPE_ARRAY:
+                return $this->createDependenciesFor($itemName);
         }
     }
 
@@ -124,7 +129,7 @@ class Swift_DependencyContainer
      */
     public function createDependenciesFor($itemName)
     {
-        $args = array();
+        $args = [];
         if (isset($this->store[$itemName]['args'])) {
             $args = $this->resolveArgs($this->store[$itemName]['args']);
         }
@@ -147,14 +152,14 @@ class Swift_DependencyContainer
      */
     public function register($itemName)
     {
-        $this->store[$itemName] = array();
+        $this->store[$itemName] = [];
         $this->endPoint = &$this->store[$itemName];
 
         return $this;
     }
 
     /**
-     * Specify the previously registered product as a literal value.
+     * Specify the previously registered item as a literal value.
      *
      * {@link register()} must be called before this will work.
      *
@@ -172,7 +177,7 @@ class Swift_DependencyContainer
     }
 
     /**
-     * Specify the previously registered product as an alias of another product.
+     * Specify the previously registered item as an alias of another item.
      *
      * @param string $lookup
      *
@@ -188,7 +193,7 @@ class Swift_DependencyContainer
     }
 
     /**
-     * Specify the previously registered product as a new instance of $className.
+     * Specify the previously registered item as a new instance of $className.
      *
      * {@link register()} must be called before this will work.
      * Any arguments can be set with {@link withDependencies()},
@@ -210,7 +215,7 @@ class Swift_DependencyContainer
     }
 
     /**
-     * Specify the previously registered product as a shared instance of $className.
+     * Specify the previously registered item as a shared instance of $className.
      *
      * {@link register()} must be called before this will work.
      *
@@ -228,20 +233,33 @@ class Swift_DependencyContainer
     }
 
     /**
-     * Specify a list of injected dependencies for the previously registered product.
+     * Specify the previously registered item as array of dependencies.
+     *
+     * {@link register()} must be called before this will work.
+     *
+     * @return $this
+     */
+    public function asArray()
+    {
+        $endPoint = &$this->getEndPoint();
+        $endPoint['lookupType'] = self::TYPE_ARRAY;
+
+        return $this;
+    }
+
+    /**
+     * Specify a list of injected dependencies for the previously registered item.
      *
      * This method takes an array of lookup names.
      *
      * @see addConstructorValue(), addConstructorLookup()
-     *
-     * @param array $lookups
      *
      * @return $this
      */
     public function withDependencies(array $lookups)
     {
         $endPoint = &$this->getEndPoint();
-        $endPoint['args'] = array();
+        $endPoint['args'] = [];
         foreach ($lookups as $lookup) {
             $this->addConstructorLookup($lookup);
         }
@@ -251,7 +269,7 @@ class Swift_DependencyContainer
 
     /**
      * Specify a literal (non looked up) value for the constructor of the
-     * previously registered product.
+     * previously registered item.
      *
      * @see withDependencies(), addConstructorLookup()
      *
@@ -263,16 +281,16 @@ class Swift_DependencyContainer
     {
         $endPoint = &$this->getEndPoint();
         if (!isset($endPoint['args'])) {
-            $endPoint['args'] = array();
+            $endPoint['args'] = [];
         }
-        $endPoint['args'][] = array('type' => 'value', 'product' => $value);
+        $endPoint['args'][] = ['type' => 'value', 'item' => $value];
 
         return $this;
     }
 
     /**
      * Specify a dependency lookup for the constructor of the previously
-     * registered product.
+     * registered item.
      *
      * @see withDependencies(), addConstructorValue()
      *
@@ -284,9 +302,9 @@ class Swift_DependencyContainer
     {
         $endPoint = &$this->getEndPoint();
         if (!isset($this->endPoint['args'])) {
-            $endPoint['args'] = array();
+            $endPoint['args'] = [];
         }
-        $endPoint['args'][] = array('type' => 'lookup', 'product' => $lookup);
+        $endPoint['args'][] = ['type' => 'lookup', 'item' => $lookup];
 
         return $this;
     }
@@ -297,7 +315,7 @@ class Swift_DependencyContainer
         return $this->store[$itemName]['value'];
     }
 
-    /** Resolve an alias to another product */
+    /** Resolve an alias to another item */
     private function createAlias($itemName)
     {
         return $this->lookup($this->store[$itemName]['ref']);
@@ -341,14 +359,14 @@ class Swift_DependencyContainer
     /** Get an argument list with dependencies resolved */
     private function resolveArgs(array $args)
     {
-        $resolved = array();
+        $resolved = [];
         foreach ($args as $argDefinition) {
             switch ($argDefinition['type']) {
                 case 'lookup':
-                    $resolved[] = $this->lookupRecursive($argDefinition['product']);
+                    $resolved[] = $this->lookupRecursive($argDefinition['item']);
                     break;
                 case 'value':
-                    $resolved[] = $argDefinition['product'];
+                    $resolved[] = $argDefinition['item'];
                     break;
             }
         }
@@ -360,7 +378,7 @@ class Swift_DependencyContainer
     private function lookupRecursive($item)
     {
         if (is_array($item)) {
-            $collection = array();
+            $collection = [];
             foreach ($item as $k => $v) {
                 $collection[$k] = $this->lookupRecursive($v);
             }

@@ -3,6 +3,7 @@
 namespace Illuminate\Support;
 
 use ArrayAccess;
+use ArrayObject;
 
 class Optional implements ArrayAccess
 {
@@ -53,7 +54,7 @@ class Optional implements ArrayAccess
             return isset($this->value->{$name});
         }
 
-        if (is_array($this->value) || $this->value instanceof \ArrayObject) {
+        if (is_array($this->value) || $this->value instanceof ArrayObject) {
             return isset($this->value[$name]);
         }
 
@@ -61,7 +62,7 @@ class Optional implements ArrayAccess
     }
 
     /**
-     * Determine if an product exists at an offset.
+     * Determine if an item exists at an offset.
      *
      * @param  mixed  $key
      * @return bool
@@ -72,7 +73,7 @@ class Optional implements ArrayAccess
     }
 
     /**
-     * Get an product at a given offset.
+     * Get an item at a given offset.
      *
      * @param  mixed  $key
      * @return mixed
@@ -83,7 +84,7 @@ class Optional implements ArrayAccess
     }
 
     /**
-     * Set the product at a given offset.
+     * Set the item at a given offset.
      *
      * @param  mixed  $key
      * @param  mixed  $value
@@ -97,7 +98,7 @@ class Optional implements ArrayAccess
     }
 
     /**
-     * Unset the product at a given offset.
+     * Unset the item at a given offset.
      *
      * @param  string  $key
      * @return void

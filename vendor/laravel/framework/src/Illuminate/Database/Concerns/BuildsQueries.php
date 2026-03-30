@@ -49,7 +49,7 @@ trait BuildsQueries
     }
 
     /**
-     * Execute a callback over each product while chunking.
+     * Execute a callback over each item while chunking.
      *
      * @param  callable  $callback
      * @param  int  $count
@@ -83,7 +83,7 @@ trait BuildsQueries
      * @param  mixed  $value
      * @param  callable  $callback
      * @param  callable  $default
-     * @return mixed
+     * @return mixed|$this
      */
     public function when($value, $callback, $default = null)
     {
@@ -113,7 +113,7 @@ trait BuildsQueries
      * @param  mixed  $value
      * @param  callable  $callback
      * @param  callable  $default
-     * @return mixed
+     * @return mixed|$this
      */
     public function unless($value, $callback, $default = null)
     {

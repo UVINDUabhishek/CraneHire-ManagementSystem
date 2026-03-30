@@ -317,17 +317,6 @@
 
 
 
-                        <div class="form-group">
-                            <label>Address</label>
-                            <input type="text" class="form-control" id="address"
-                                   name="address" placeholder="Address">
-                            <small class="text-danger" id="addressError"></small>
-                        </div>
-
-
-
-
-
 
 
                         <div class="form-group">

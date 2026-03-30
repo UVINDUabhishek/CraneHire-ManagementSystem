@@ -8,7 +8,7 @@ use Psr\SimpleCache\CacheInterface;
 interface Repository extends CacheInterface
 {
     /**
-     * Determine if an product exists in the cache.
+     * Determine if an item exists in the cache.
      *
      * @param  string  $key
      * @return bool
@@ -16,7 +16,7 @@ interface Repository extends CacheInterface
     public function has($key);
 
     /**
-     * Retrieve an product from the cache by key.
+     * Retrieve an item from the cache by key.
      *
      * @param  string  $key
      * @param  mixed   $default
@@ -25,7 +25,7 @@ interface Repository extends CacheInterface
     public function get($key, $default = null);
 
     /**
-     * Retrieve an product from the cache and delete it.
+     * Retrieve an item from the cache and delete it.
      *
      * @param  string  $key
      * @param  mixed   $default
@@ -34,7 +34,7 @@ interface Repository extends CacheInterface
     public function pull($key, $default = null);
 
     /**
-     * Store an product in the cache.
+     * Store an item in the cache.
      *
      * @param  string  $key
      * @param  mixed   $value
@@ -44,7 +44,7 @@ interface Repository extends CacheInterface
     public function put($key, $value, $minutes);
 
     /**
-     * Store an product in the cache if the key does not exist.
+     * Store an item in the cache if the key does not exist.
      *
      * @param  string  $key
      * @param  mixed   $value
@@ -54,7 +54,7 @@ interface Repository extends CacheInterface
     public function add($key, $value, $minutes);
 
     /**
-     * Increment the value of an product in the cache.
+     * Increment the value of an item in the cache.
      *
      * @param  string  $key
      * @param  mixed  $value
@@ -63,7 +63,7 @@ interface Repository extends CacheInterface
     public function increment($key, $value = 1);
 
     /**
-     * Decrement the value of an product in the cache.
+     * Decrement the value of an item in the cache.
      *
      * @param  string  $key
      * @param  mixed  $value
@@ -72,7 +72,7 @@ interface Repository extends CacheInterface
     public function decrement($key, $value = 1);
 
     /**
-     * Store an product in the cache indefinitely.
+     * Store an item in the cache indefinitely.
      *
      * @param  string  $key
      * @param  mixed   $value
@@ -81,7 +81,7 @@ interface Repository extends CacheInterface
     public function forever($key, $value);
 
     /**
-     * Get an product from the cache, or store the default value.
+     * Get an item from the cache, or store the default value.
      *
      * @param  string  $key
      * @param  \DateTimeInterface|\DateInterval|float|int  $minutes
@@ -91,7 +91,7 @@ interface Repository extends CacheInterface
     public function remember($key, $minutes, Closure $callback);
 
     /**
-     * Get an product from the cache, or store the default value forever.
+     * Get an item from the cache, or store the default value forever.
      *
      * @param  string   $key
      * @param  \Closure  $callback
@@ -100,7 +100,7 @@ interface Repository extends CacheInterface
     public function sear($key, Closure $callback);
 
     /**
-     * Get an product from the cache, or store the default value forever.
+     * Get an item from the cache, or store the default value forever.
      *
      * @param  string   $key
      * @param  \Closure  $callback
@@ -109,7 +109,7 @@ interface Repository extends CacheInterface
     public function rememberForever($key, Closure $callback);
 
     /**
-     * Remove an product from the cache.
+     * Remove an item from the cache.
      *
      * @param  string $key
      * @return bool

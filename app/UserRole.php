@@ -12,11 +12,4 @@ class UserRole extends Model
     protected $primaryKey='iduser_role';
 
 
-
-    public function User(){
-
-        return $this->hasMany(User::class,'user_role_iduser_role');
-    }
-
-
 }

@@ -1,10 +1,5 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: Nimesh VGS
- * Date: 12/17/2019
- * Time: 3:25 PM
- */
+
 
 namespace App\Http\Controllers\API;
 

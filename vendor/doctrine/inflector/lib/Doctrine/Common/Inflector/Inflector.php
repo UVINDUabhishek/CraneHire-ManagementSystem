@@ -85,6 +85,7 @@ class Inflector
             'beef' => 'beefs',
             'brother' => 'brothers',
             'cafe' => 'cafes',
+            'canvas' => 'canvases',
             'chateau' => 'chateaux',
             'niveau' => 'niveaux',
             'child' => 'children',
@@ -99,6 +100,7 @@ class Inflector
             'foot' => 'feet',
             'fungus' => 'fungi',
             'ganglion' => 'ganglions',
+            'gas' => 'gases',
             'genie' => 'genies',
             'genus' => 'genera',
             'goose' => 'geese',
@@ -241,7 +243,7 @@ class Inflector
         'mews', 'moose', 'mumps', 'Nankingese', 'news', 'nexus', 'Niasese', 'nutrition', 'offspring',
         'Pekingese', 'Piedmontese', 'pincers', 'Pistoiese', 'plankton', 'pliers', 'pokemon', 'police', 'Portuguese',
         'proceedings', 'rabies', 'rain', 'rhinoceros', 'rice', 'salmon', 'Sarawakese', 'scissors', 'sea[- ]bass',
-        'series', 'Shavese', 'shears', 'sheep', 'siemens', 'species', 'staff-members', 'swine', 'traffic',
+        'series', 'Shavese', 'shears', 'sheep', 'siemens', 'species', 'staff', 'swine', 'traffic',
         'trousers', 'trout', 'tuna', 'us', 'Vermontese', 'Wenchowese', 'wheat', 'whiting', 'wildebeest', 'Yengeese'
     );
 

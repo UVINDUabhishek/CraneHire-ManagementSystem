@@ -16,8 +16,8 @@
             <div class="">
                 <!--<a href="index" class="logo text-center">Fonik</a>-->
 
-                <a href="{{ URL::asset('index')}}" class="logo"><img src="{{ URL::asset('assets/images/logo.png')}}"
-                                                                     height="90" alt="logo"></a>
+                <a href="{{ URL::asset('index')}}" class="logo"><img src="{{ URL::asset('assets/images/crane_logo.png')}}"
+                                                                     height="60" alt="crane_logo"></a>
 
             </div>
         </div>
@@ -27,173 +27,140 @@
 
                 <ul>
 
+                    <!-- Main start -->
+
                     <li class="menu-title">Main</li>
-
+                        <!-- 1 -->
                         <li>
-                            <a href="index" class="waves-effect"><i
-                                        class="fa fa-area-chart"></i><span>Dashboard </span></a>
+                            <a href="index" class="waves-effect"><i class="fa fa-area-chart"></i><span>Dashboard</span></a>
                         </li>
-
-                        <li>
-                            <a href="myAccount" class="waves-effect"><i
-                                        class="fa fa-user"></i><span>My Account</span></a>
-                        </li>
-
-
-
-
-
-
-                    <li class="menu-title">Appointment</li>
-
-
-                    @if(\Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==1 ||
-                    \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==3 ||
-                    \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==4)
-
-                        <li>
-                            <a href="makeAppointment" class="waves-effect"><i
-                                        class="fa fa-calendar-plus-o"></i><span>Make Appointment</span></a>
-                        </li>
-
-
-                    @endif
-
-
-
-
-                        <li>
-                            <a href="appointmentLog" class="waves-effect"><i
-                                        class="fa fa-tasks"></i><span>Appointment Log</span></a>
-                        </li>
-
-
-
-
-
-                    @if(\Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==1 ||
-                                       \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==3)
-
-                    <li class="menu-title">Master Files</li>
-
-
-                    @endif
-
-
-
-
-                    @if(\Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==1 ||
-                    \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==3)
-
-                        <li>
-                            <a href="clientManagement" class="waves-effect"><i
-                                        class="fa fa-user"></i><span>Client Management</span></a>
-                        </li>
-
-                    @endif
-
 
                     @if(\Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==1)
-
+                        <!-- 2 -->
                         <li>
-                            <a href="userManagement" class="waves-effect"><i
-                                        class="fa fa-user"></i><span>User Management</span></a>
+                            <a href="adminAccount" class="waves-effect"><i class="fa fa-shield"></i><span>Admin Account</span></a>
                         </li>
-
-                    @endif
-
-
-
-
-                    @if(\Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==1 ||
-                    \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==3)
-
-                    <li class="menu-title">Payment</li>
-                        <li>
-                            <a href="paymentLog" class="waves-effect"><i
-                                        class="fa fa-tasks"></i><span>Payment Log</span></a>
-                        </li>
-
                     @endif
 
 
 
                     @if(\Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==1 ||
-                                        \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==2)
+                        \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==2 ||
+                        \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==3 ||
+                        \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==4)
 
-                  {{--  <li class="menu-title">Counselling</li>
+                    <li class="menu-title">Management</li>
 
+                    @if(\Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==1)
+                        <!-- 3 -->
                         <li>
-                            <a href="gdf" class="waves-effect"><i
-                                        class="fa fa-user"></i><span>GDF</span></a>
+                            <a href="userManagement" class="waves-effect"><i class="fa fa-users"></i><span>User Management</span></a>
                         </li>
+                    @endif
 
+
+                        <!-- 4 -->
                         <li>
-                            <a href="sessionReport" class="waves-effect"><i
-                                        class="fa fa-user"></i><span>Session Report</span></a>
+                            <a href="craneManagement" class="waves-effect"><i class="fa fa-cogs"></i><span>Crane Management</span></a>
                         </li>
-
-                        <li>
-                            <a href="clientHistory" class="waves-effect"><i
-                                        class="fa fa-user"></i><span>Client History</span></a>
-                        </li>--}}
-
-
                     @endif
 
 
 
                     @if(\Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==1 ||
-                   \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==2 ||
-                   \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==3)
+                        \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==2 ||
+                        \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==3 ||
+                        \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==5)
 
+                    <li class="menu-title">Operation</li>
 
-                    <li class="menu-title">Settings</li>
-
+                    @if(\Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==1 ||
+                        \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==2 ||
+                        \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==3)
+                        <!-- 5 -->
                         <li>
-                            <a href="category" class="waves-effect"><i
-                                        class="fa fa-book"></i><span>Category</span></a>
+                            <a href="customer" class="waves-effect"><i class="fa fa-user"></i><span>Customer</span></a>
                         </li>
+                    @endif
 
-
-
-
-
-                        <li class="menu-title">Test</li>
-
+                        <!-- 6 -->
                         <li>
-                            <a href="testPage" class="waves-effect"><i
-                                        class="fa fa-book"></i><span>Test Page</span></a>
+                            <a href="quotation" class="waves-effect"><i class="fa fa-book"></i><span>Quotation</span></a>
                         </li>
-
-
-
+                        <!-- 7 -->
+                    @if(\Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==1 ||
+                        \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==2 ||
+                        \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==3)
+                        <li>
+                            <a href="jobCard" class="waves-effect"><i class="fa fa-clipboard"></i><span>Job Card</span></a>
+                        </li>
+                    @endif
+                    
                     @endif
 
 
+                    @if(\Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==1 ||
+                        \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==5)
 
-                    @if(\Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==3)
+                    <li class="menu-title">Finance</li>
+                        <!-- 8 -->
+                        <li>
+                            <a href="invoice" class="waves-effect"><i class="fa fa-money"></i><span>Invoice</span></a>
+                        </li>
+
+                    @endif
+                    
+                    
+                    @if(\Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==1 ||
+                        \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==4)
+
+                    <li class="menu-title">Maintenance Scheduling</li>
+                        <!-- 9 -->
+                        <li>
+                            <a href="maintenance" class="waves-effect"><i class="fa fa-wrench"></i><span>Maintenance</span></a>
+                        </li>
+                    @endif
 
 
+                    
+                    
                     <li class="menu-title">Reports</li>
 
+                    @if(\Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==1 ||
+                        \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==2 ||
+                        \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==5)
+                    
+                        <!-- 10 -->
                         <li>
-                            <a href="revenueReport" class="waves-effect"><i
-                                        class="fa fa-file-text-o"></i><span>Revenue Report</span></a>
+                            <a href="incomeReport" class="waves-effect"><i class="fa fa-file-text-o"></i><span>Income Report</span></a>
                         </li>
-
-
-                        <li>
-                            <a href="clientReport" class="waves-effect"><i
-                                        class="fa fa-file-text-o"></i><span>Client Report</span></a>
-                        </li>
-
                     @endif
 
 
 
+                    @if(\Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==1 ||
+                        \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==2 ||
+                        \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==5)
 
+                        <!-- 12 -->
+                        <li>
+                            <a href="customerReport" class="waves-effect"><i class="fa fa-file-text-o"></i><span>Customer Report</span></a>
+                        </li>
+                    @endif
 
+                    
+
+                    @if(\Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==1 ||
+                        \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==3 ||
+                        \Illuminate\Support\Facades\Auth::user()->user_role_iduser_role==4)
+
+                        <!-- 13 -->
+                        <li>
+                            <a href="maintenanceReport" class="waves-effect"><i class="fa fa-file-text-o"></i><span>Maintenance Report</span></a>
+                        </li>
+                    @endif
+
+                    <!-- Main end -->
 
 
 

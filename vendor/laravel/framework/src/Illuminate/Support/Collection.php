@@ -231,7 +231,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Determine if an product exists in the collection.
+     * Determine if an item exists in the collection.
      *
      * @param  mixed  $key
      * @param  mixed  $operator
@@ -240,7 +240,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
      */
     public function contains($key, $operator = null, $value = null)
     {
-        if (func_num_args() == 1) {
+        if (func_num_args() === 1) {
             if ($this->useAsCallable($key)) {
                 $placeholder = new stdClass;
 
@@ -254,7 +254,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Determine if an product exists in the collection using strict comparison.
+     * Determine if an item exists in the collection using strict comparison.
      *
      * @param  mixed  $key
      * @param  mixed  $value
@@ -262,7 +262,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
      */
     public function containsStrict($key, $value = null)
     {
-        if (func_num_args() == 2) {
+        if (func_num_args() === 2) {
             return $this->contains(function ($item) use ($key, $value) {
                 return data_get($item, $key) === $value;
             });
@@ -386,7 +386,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Execute a callback over each product.
+     * Execute a callback over each item.
      *
      * @param  callable  $callback
      * @return $this
@@ -427,7 +427,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
      */
     public function every($key, $operator = null, $value = null)
     {
-        if (func_num_args() == 1) {
+        if (func_num_args() === 1) {
             $callback = $this->valueRetriever($key);
 
             foreach ($this->items as $k => $v) {
@@ -480,7 +480,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
      * @param  bool  $value
      * @param  callable  $callback
      * @param  callable  $default
-     * @return mixed
+     * @return static|mixed
      */
     public function when($value, callable $callback, callable $default = null)
     {
@@ -499,7 +499,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
      * @param  bool  $value
      * @param  callable  $callback
      * @param  callable  $default
-     * @return mixed
+     * @return static|mixed
      */
     public function unless($value, callable $callback, callable $default = null)
     {
@@ -529,7 +529,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
      */
     protected function operatorForWhere($key, $operator, $value = null)
     {
-        if (func_num_args() == 2) {
+        if (func_num_args() === 2) {
             $value = $operator;
 
             $operator = '=';
@@ -646,7 +646,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Get the first product from the collection.
+     * Get the first item from the collection.
      *
      * @param  callable|null  $callback
      * @param  mixed  $default
@@ -658,7 +658,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Get the first product by the given key value pair.
+     * Get the first item by the given key value pair.
      *
      * @param  string  $key
      * @param  mixed  $operator
@@ -692,7 +692,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Remove an product from the collection by key.
+     * Remove an item from the collection by key.
      *
      * @param  string|array  $keys
      * @return $this
@@ -707,7 +707,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Get an product from the collection by key.
+     * Get an item from the collection by key.
      *
      * @param  mixed  $key
      * @param  mixed  $default
@@ -794,7 +794,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Determine if an product exists in the collection by key.
+     * Determine if an item exists in the collection by key.
      *
      * @param  mixed  $key
      * @return bool
@@ -896,7 +896,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Get the last product from the collection.
+     * Get the last item from the collection.
      *
      * @param  callable|null  $callback
      * @param  mixed  $default
@@ -1182,7 +1182,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     {
         $partitions = [new static, new static];
 
-        $callback = func_num_args() == 1
+        $callback = func_num_args() === 1
                 ? $this->valueRetriever($key)
                 : $this->operatorForWhere(...func_get_args());
 
@@ -1205,7 +1205,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Get and remove the last product from the collection.
+     * Get and remove the last item from the collection.
      *
      * @return mixed
      */
@@ -1215,7 +1215,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Push an product onto the beginning of the collection.
+     * Push an item onto the beginning of the collection.
      *
      * @param  mixed  $value
      * @param  mixed  $key
@@ -1229,7 +1229,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Push an product onto the end of the collection.
+     * Push an item onto the end of the collection.
      *
      * @param  mixed  $value
      * @return $this
@@ -1245,7 +1245,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
      * Push all of the given items onto the collection.
      *
      * @param  \Traversable|array  $source
-     * @return $this
+     * @return static
      */
     public function concat($source)
     {
@@ -1259,7 +1259,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Get and remove an product from the collection.
+     * Get and remove an item from the collection.
      *
      * @param  mixed  $key
      * @param  mixed  $default
@@ -1271,7 +1271,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Put an product in the collection by key.
+     * Put an item in the collection by key.
      *
      * @param  mixed  $key
      * @param  mixed  $value
@@ -1288,7 +1288,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
      * Get one or a specified number of items randomly from the collection.
      *
      * @param  int|null  $number
-     * @return mixed
+     * @return static|mixed
      *
      * @throws \InvalidArgumentException
      */
@@ -1365,7 +1365,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Get and remove the first product from the collection.
+     * Get and remove the first item from the collection.
      *
      * @return mixed
      */
@@ -1436,7 +1436,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Sort through each product with a callback.
+     * Sort through each item with a callback.
      *
      * @param  callable|null  $callback
      * @return static
@@ -1535,7 +1535,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
      */
     public function splice($offset, $length = null, $replacement = [])
     {
-        if (func_num_args() == 1) {
+        if (func_num_args() === 1) {
             return new static(array_splice($this->items, $offset));
         }
 
@@ -1590,7 +1590,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Transform each product in the collection using a callback.
+     * Transform each item in the collection using a callback.
      *
      * @param  callable  $callback
      * @return $this
@@ -1781,7 +1781,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Determine if an product exists at an offset.
+     * Determine if an item exists at an offset.
      *
      * @param  mixed  $key
      * @return bool
@@ -1792,7 +1792,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Get an product at a given offset.
+     * Get an item at a given offset.
      *
      * @param  mixed  $key
      * @return mixed
@@ -1803,7 +1803,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Set the product at a given offset.
+     * Set the item at a given offset.
      *
      * @param  mixed  $key
      * @param  mixed  $value
@@ -1819,7 +1819,7 @@ class Collection implements ArrayAccess, Arrayable, Countable, IteratorAggregate
     }
 
     /**
-     * Unset the product at a given offset.
+     * Unset the item at a given offset.
      *
      * @param  string  $key
      * @return void

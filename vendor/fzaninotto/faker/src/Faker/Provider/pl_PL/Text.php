@@ -2665,7 +2665,7 @@ EOT;
 
     International donations are accepted, but we don't know ANYTHING about
     how to make them tax-deductible, or even if they CAN be made
-    deductible, and don't have the staff-members to handle it even if there are
+    deductible, and don't have the staff to handle it even if there are
     ways.
 
     Donations by check or money order may be sent to:

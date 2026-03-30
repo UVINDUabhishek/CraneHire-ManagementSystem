@@ -1,11 +1,6 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: nimeshjayasankha
- * Date: 10/6/20
- * Time: 10:02 PM
- */
+
 
 namespace App\Http\Middleware;
 

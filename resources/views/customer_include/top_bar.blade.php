@@ -2,7 +2,7 @@
     <div class="container-fluid">
         <div class="navbar">
 
-            <a href="http://localhost/counselling_center_management_system/public/clientInterface" id="logo">
+            <a href="{{ URL::asset('signin')}}" id="logo">
                 <img src="{{ URL::asset('assets/images/logo.png')}}" height="100" alt="logo">
             </a>
 

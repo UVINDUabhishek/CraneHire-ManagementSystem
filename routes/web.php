@@ -4,16 +4,9 @@ Auth::routes();
 
 
 
-
-//Client Interface
-Route::get('/clientInterface', 'ClientInterfaceController@index')->name('clientInterface');
-
-
-
 Route::get('/signin', function () {
         return view('signin');
         })->middleware('guest');
-
 
 //Login
 Route::post('/signin', 'SecurityController@login')->name('login');
@@ -22,32 +15,11 @@ Route::post('/signin', 'SecurityController@login')->name('login');
 Route::get('/clientSignup', 'SecurityController@signup')->name('clientSignup');
 Route::post('/saveClient', 'ClientController@saveClient')->name('saveClient');
 
-
-
-
 //After Login ('auth')
 Route::group(['middleware' => 'auth', 'prefix' => ''], function () {
 
-
-
-
-    //Dashboard
-   /* Route::get('/', function () {
-        return view('index', ['title' => 'Dashboard']);
-    });
-    Route::get('/index', function () {
-        return view('index', ['title' => 'Dashboard']);
-    });*/
-
-    Route::get('/index', 'DashboardController@dashboardIndex')->name('index');
-    Route::get('/', 'DashboardController@dashboardIndex')->name('/');
-
-
-
     //Log Out
     Route::get('/logout', 'SecurityController@logoutNow')->name('logout');
-
-
 
     //Status Change
     Route::post('/activateDeactivate', 'StatusController@activateDeactivate')->name('activateDeactivate');
@@ -55,70 +27,84 @@ Route::group(['middleware' => 'auth', 'prefix' => ''], function () {
 
 
 
-    //Appointment
-    Route::get('/makeAppointment', 'AppointmentController@index')->name('makeAppointment');
-    Route::get('/appointmentLog', 'AppointmentLogController@appointmentLog')->name('appointmentLog');
-    Route::post('/saveAppointment','AppointmentController@saveAppointment')->name('saveAppointment');
-    Route::post('/showAmount','AppointmentController@showAmount')->name('showAmount');
-    Route::post('/getTimeSlot','AppointmentController@getTimeSlot')->name('getTimeSlot');
 
-    //Appointment Log
-    Route::post('/savePayment','AppointmentLogController@savePayment')->name('savePayment');
-    Route::post('/cancelAppointment','AppointmentLogController@cancelAppointment')->name('cancelAppointment');
+//Main start----------------------------------------------------------------------
+
+    //Dashboard
+    Route::get('/index', 'MainDashboardController@dashboardIndex')->name('index');
+    Route::get('/', 'MainDashboardController@dashboardIndex')->name('/');
 
 
-
-    //Payment Log
-    Route::get('/paymentLog', 'PaymentLogController@index')->name('paymentLog');
-
-
-
-
-    //Category
-    Route::get('/category', 'CategoryController@index')->name('category');
-    Route::post('/saveCategory', 'CategoryController@categorySave')->name('saveCategory');
-    Route::post('/updateCategory', 'CategoryController@categoryUpdate')->name('updateCategory');
-    Route::post('/deleteCategory', 'CategoryController@categoryDelete')->name('deleteCategory');
+    //Admin Account
+    Route::get('/adminAccount', 'AdminAccountController@adminAccountFunction')->name('adminAccount');
+    Route::post('/getUserInformation', 'AdminAccountController@getUserInformation')->name('getUserInformation');
+    Route::post('/updateUserInformation', 'AdminAccountController@updateUserInformation')->name('updateUserInformation');
+    Route::post('/changePassword', 'AdminAccountController@changePassword')->name('changePassword');
 
 
+    //User Management
+    Route::get('/userManagement', 'UserManagementController@userManagementFunction')->name('userManagement');
+    Route::post('/saveUserByAdmin', 'UserManagementController@saveUserByAdmin')->name('saveUserByAdmin');
+    Route::post('/updateUser', 'UserManagementController@updateUser')->name('updateUser');
 
 
-    //Client Management In Admin
-    Route::get('/clientManagement', 'ClientController@index')->name('clientManagement');
-    Route::post('/saveClientByAdmin', 'ClientController@saveClientByAdmin')->name('saveClientByAdmin');
-    Route::post('/updateClient', 'ClientController@updateClient')->name('updateClient');
+    //Crane Management
+    Route::get('/craneManagement', 'CraneManagementController@craneManagementFunction')->name('craneManagement');
+    Route::post('/saveCrane', 'CraneManagementController@saveCrane')->name('saveCrane');
+    Route::post('/updateCrane', 'CraneManagementController@updateCrane')->name('updateCrane');
+    Route::post('/deleteCrane', 'CraneManagementController@craneDelete')->name('deleteCrane');
 
 
+    //Customer
+    Route::get('/customer', 'CustomerController@customerFunction')->name('customer');
+    Route::post('/saveCustomer', 'CustomerController@saveCustomer')->name('saveCustomer');
+    Route::post('/updateCustomer', 'CustomerController@updateCustomer')->name('updateCustomer');
 
-
-    //User Management In Admin
-    Route::get('/userManagement', 'UserController@index')->name('userManagement');
-    Route::post('/saveUser', 'UserController@saveUser')->name('saveUser');
-    //Route::post('/category-select-box', 'UserController@categorySelectBox')->name('category-select-box');
-    Route::post('/updateUser', 'UserController@updateUser')->name('updateUser');
+    //Quotation
+    Route::get('/quotation', 'QuotationController@quotationFunction')->name('quotation');
+    Route::post('/saveQuotation', 'QuotationController@saveQuotation')->name('saveQuotation');
+    Route::post('/updateQuotation', 'QuotationController@updateQuotation')->name('updateQuotation');
+    Route::post('/deleteQuotation', 'QuotationController@quotationDelete')->name('deleteQuotation');
 
 
 
+    //Job Card
+    Route::get('/jobCard', 'JobCardController@jobCardFunction')->name('jobCard');
+    Route::post('/saveJob', 'JobCardController@savejobCard')->name('saveJob');
+    Route::post('/updateJob', 'JobCardController@updateJob')->name('updateJob');
+    Route::post('/updateProduct', 'JobCardController@updateProduct')->name('updateProduct');
+    Route::post('/completeJob', 'JobCardController@completeJob')->name('completeJob');
+    
 
 
-    //Counselling-GDF
-    Route::get('/gdf', 'GdfController@index')->name('gdf');
+
+
+    //Maintenance
+    Route::get('/maintenance', 'MaintenanceController@maintenanceFunction')->name('maintenance');
+    Route::post('/saveCard', 'MaintenanceController@saveCard')->name('saveCard');
+    Route::post('/updateMaintainCard', 'MaintenanceController@updateMaintainCard')->name('updateMaintainCard');
+    Route::post('/completeCard', 'MaintenanceController@completeCard')->name('completeCard');
+    
 
 
 
 
+    //Invoice
+    Route::get('/invoice', 'InvoiceController@invoiceFunction')->name('invoice');
+    Route::post('/updateInvoice', 'InvoiceController@updateInvoice')->name('updateInvoice');
 
-    //My Account
-    Route::get('/myAccount', 'MyAccountController@index')->name('myAccount');
-    Route::post('/getUserDetails', 'MyAccountController@getUserDetails')->name('getUserDetails');
-    Route::post('/updateUserDetails', 'MyAccountController@updateUserDetails')->name('updateUserDetails');
-    Route::post('/changePassword', 'MyAccountController@changePassword')->name('changePassword');
 
 
 
     //Reports
-    Route::get('/revenueReport', 'RevenueReportController@revReportIndex')->name('revenueReport');
-    Route::get('/clientReport', 'ClientReportController@clientReportIndex')->name('clientReport');
+    Route::get('/incomeReport', 'IncomeReportController@incomeReportIndex')->name('incomeReport');
+    Route::get('/customerReport', 'CustomerReportController@customerReportIndex')->name('customerReport');
+    Route::get('/maintenanceReport', 'MaintenanceReportController@maintenanceReportIndex')->name('maintenanceReport');
+
+    
+
+
+//Main end----------------------------------------------------------------------
 
 
 
@@ -129,33 +115,7 @@ Route::group(['middleware' => 'auth', 'prefix' => ''], function () {
 
 
 
-    /*//Feedback
-    Route::get('/feedback', 'FeedbackController@index')->name('feedback');*/
 
-
-
-
-
-
-
-
-//Test Start
-
-    //Route::get('/testPage', 'TestController@testPage')->name('testPage');
-    /* above route can be also written like this
-    Route::get('/testPage', function () {
-        return view('test.test',['title'=>'Test Page']);
-    }); */
-
-
-
-
-    Route::get('/testPage', 'TestController@testFunction')->name('testPage');
-
-
-
-
-//Test End
 
 });
 

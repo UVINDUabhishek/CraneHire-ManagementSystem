@@ -259,7 +259,7 @@ abstract class AbstractPaginator implements Htmlable
     }
 
     /**
-     * Get the number of the first product in the slice.
+     * Get the number of the first item in the slice.
      *
      * @return int
      */
@@ -269,7 +269,7 @@ abstract class AbstractPaginator implements Htmlable
     }
 
     /**
-     * Get the number of the last product in the slice.
+     * Get the number of the last item in the slice.
      *
      * @return int
      */
@@ -536,7 +536,7 @@ abstract class AbstractPaginator implements Htmlable
     }
 
     /**
-     * Determine if the given product exists.
+     * Determine if the given item exists.
      *
      * @param  mixed  $key
      * @return bool
@@ -547,7 +547,7 @@ abstract class AbstractPaginator implements Htmlable
     }
 
     /**
-     * Get the product at the given offset.
+     * Get the item at the given offset.
      *
      * @param  mixed  $key
      * @return mixed
@@ -558,7 +558,7 @@ abstract class AbstractPaginator implements Htmlable
     }
 
     /**
-     * Set the product at the given offset.
+     * Set the item at the given offset.
      *
      * @param  mixed  $key
      * @param  mixed  $value
@@ -570,7 +570,7 @@ abstract class AbstractPaginator implements Htmlable
     }
 
     /**
-     * Unset the product at the given key.
+     * Unset the item at the given key.
      *
      * @param  mixed  $key
      * @return void

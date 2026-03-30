@@ -10,7 +10,7 @@ class Config
     protected $settings = [];
 
     /**
-     * @var Config
+     * @var Config|null
      */
     protected $fallback;
 
@@ -42,7 +42,7 @@ class Config
     }
 
     /**
-     * Check if an product exists by key.
+     * Check if an item exists by key.
      *
      * @param string $key
      *

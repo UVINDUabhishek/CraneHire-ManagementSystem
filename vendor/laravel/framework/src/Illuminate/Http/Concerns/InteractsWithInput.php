@@ -60,7 +60,7 @@ trait InteractsWithInput
     }
 
     /**
-     * Determine if the request contains a given input product key.
+     * Determine if the request contains a given input item key.
      *
      * @param  string|array  $key
      * @return bool
@@ -71,7 +71,7 @@ trait InteractsWithInput
     }
 
     /**
-     * Determine if the request contains a given input product key.
+     * Determine if the request contains a given input item key.
      *
      * @param  string|array  $key
      * @return bool
@@ -94,7 +94,7 @@ trait InteractsWithInput
     /**
      * Determine if the request contains any of the given inputs.
      *
-     * @param  string|array  $key
+     * @param  string|array  $keys
      * @return bool
      */
     public function hasAny($keys)
@@ -113,7 +113,7 @@ trait InteractsWithInput
     }
 
     /**
-     * Determine if the request contains a non-empty value for an input product.
+     * Determine if the request contains a non-empty value for an input item.
      *
      * @param  string|array  $key
      * @return bool
@@ -197,7 +197,7 @@ trait InteractsWithInput
     }
 
     /**
-     * Retrieve an input product from the request.
+     * Retrieve an input item from the request.
      *
      * @param  string|null  $key
      * @param  string|array|null  $default
@@ -253,7 +253,7 @@ trait InteractsWithInput
     }
 
     /**
-     * Retrieve a query string product from the request.
+     * Retrieve a query string item from the request.
      *
      * @param  string  $key
      * @param  string|array|null  $default
@@ -265,7 +265,7 @@ trait InteractsWithInput
     }
 
     /**
-     * Retrieve a request payload product from the request.
+     * Retrieve a request payload item from the request.
      *
      * @param  string  $key
      * @param  string|array|null  $default
@@ -378,7 +378,7 @@ trait InteractsWithInput
     }
 
     /**
-     * Retrieve a parameter product from a given source.
+     * Retrieve a parameter item from a given source.
      *
      * @param  string  $source
      * @param  string  $key
